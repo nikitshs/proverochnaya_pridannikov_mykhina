@@ -84,12 +84,15 @@ class ReportController extends Controller
     }
 
     public function statusUpdate(Request $request, Report $report) {
-        $request -> validate ([
-            'status_id' => 'required | exists:statuses,id',
+        if ((int) $report->status_id !== 1) {
+            return redirect()->back()->with('error', 'Изменять статус можно только для заявлений со статусом «новое».');
+        }
 
+        $validated = $request->validate([
+            'status_id' => 'required|integer|in:2,3|exists:statuses,id',
         ]);
 
-        $report->update($request->only(['status_id']));
-        return redirect() -> back();
+        $report->update($validated);
+        return redirect()->back();
     }
 }
