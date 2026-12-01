@@ -45,4 +45,18 @@ class User extends Authenticatable
         'tel',
         'password',
     ];
+
+    const ADMIN_ROLE = 'admin';
+    public function isAdmin() {
+        return $this->role === self::ADMIN_ROLE;
+    }
+
+    public function fullName(): string
+    {
+        return trim(implode(' ', array_filter([
+            $this->lastname,
+            $this->name,
+            $this->middlename,
+        ])));
+    }
 }
